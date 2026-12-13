@@ -1,11 +1,13 @@
 ---
 import NoticeLinks from '../components/NoticeLinks.astro';
+import Shortcuts from '../components/Shortcuts.astro';
 import Window from '../components/Window.astro';
 import Email from '../components/Email.astro';
 import NoticeContent from '../components/NoticeContent.astro';
 import Base from '../layouts/Base.astro';
 import '../styles/desktop.css';
 import Landscape from '../components/Landscape.astro';
+import Birds from '../components/Birds.astro';
 import Buddy from '../components/Buddy.astro';
 import Stack from '../components/Stack.astro';
 import { experience } from '../lib/experience';
@@ -30,6 +32,12 @@ const linkedin = 'https://www.linkedin.com/in/adrian-mirel-bonea/';
         <a href="#contact">Contact</a>
       </nav>
       <div class="tools">
+        <button id="motion" aria-label="Pause animation" title="Pause animation">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+            <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+            <path class="play" d="M3 1l11 7-11 7z"/>
+          </svg>
+        </button>
         <button id="mode" aria-label="Switch to night" title="Switch to night">
           <svg viewBox="0 0 20 20" fill="currentColor" width="21" height="21" aria-hidden="true">
             <path class="moon" d="M8 1h3v2H8v7h2v2h2v1h5v-2h2v3h-2v2h-2v2H6v-2H4v-2H2V6h2V4h2V2h2z"/>
@@ -42,7 +50,15 @@ const linkedin = 'https://www.linkedin.com/in/adrian-mirel-bonea/';
     </header>
     <div class="workspace">
       <Landscape />
+      <Birds />
       <main>
+        <div class="welcome" hidden>
+          <Buddy idle />
+          <div class="greeting">
+            <h1>Hey, I'm Adrian!</h1>
+            <a href="#about">Open About me</a>
+          </div>
+        </div>
         <Window id="about" title="About me">
           <div class="content">
             <div class="portrait"><Buddy /></div>
@@ -71,8 +87,18 @@ const linkedin = 'https://www.linkedin.com/in/adrian-mirel-bonea/';
             <div class="links">
               <a href={github} target="_blank" rel="me noopener noreferrer">GitHub</a>
               <a href={linkedin} target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+              <a href="/Resume.pdf" target="_blank" rel="noopener">Resume.pdf</a>
             </div>
             <Email />
+          </div>
+        </Window>
+        <Window id="bin" title="Recycle Bin">
+          <div class="folder bin">
+            <h1>Retired bugs</h1>
+            <dl>
+              <div><dt>flash.gif</dt><dd>A flash of daylight on every dark mode refresh.</dd></div>
+              <div><dt>drift.txt</dt><dd>A window that could wander off the screen.</dd></div>
+            </dl>
           </div>
         </Window>
         {documents.map(page => (
@@ -89,6 +115,7 @@ const linkedin = 'https://www.linkedin.com/in/adrian-mirel-bonea/';
         ))}
       </main>
       <aside aria-label="Desktop shortcuts">
+        <Shortcuts />
         <a href="#stack">
           <svg viewBox="0 0 32 32" fill="#171721" aria-hidden="true">
             <path d="M2 5h11v2h2v1h14v2h2v17H1V5z"/>

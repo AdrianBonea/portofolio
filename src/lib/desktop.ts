@@ -28,6 +28,14 @@ toggle.onclick = () => {
   updateToggle();
 };
 
+const welcome = main.querySelector<HTMLElement>('.welcome')!;
+const motion = desktop.querySelector<HTMLButtonElement>('#motion')!;
+motion.onclick = () => {
+  const paused = document.documentElement.classList.toggle('still');
+  motion.title = paused ? 'Play animation' : 'Pause animation';
+  motion.setAttribute('aria-label', motion.title);
+};
+
 const tasks = desktop.querySelector<HTMLElement>('.tasks')!;
 const windows = [...main.querySelectorAll<HTMLElement>('[data-window]')];
 const small = matchMedia('(max-width: 800px)');
@@ -36,6 +44,7 @@ let layer = 0;
 
 function openPanel(panel: HTMLElement, focus = true) {
   const fresh = panel.hidden && panel !== windows[0] && !panel.classList.contains('minimized');
+  welcome.hidden = true;
   panel.hidden = false;
   panel.classList.remove('minimized');
   front = panel;
@@ -75,7 +84,10 @@ function dismiss(panel: HTMLElement, minimize: boolean) {
   const next = windows.filter(w => !w.hidden).sort((a,b) => Number(b.style.zIndex)-Number(a.style.zIndex))[0];
   front = next;
   if (next) openPanel(next);
-  else (minimize ? task : desktop.querySelector<HTMLElement>('.home')!).focus();
+  else {
+    welcome.hidden = false;
+    (minimize ? task : welcome.querySelector<HTMLButtonElement>('.buddy')!).focus({preventScroll:true});
+  }
   history.replaceState(null, '', next ? '#' + next.dataset.window : location.pathname);
 }
 

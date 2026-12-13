@@ -167,13 +167,14 @@
 .desktop aside {
   position:absolute;
   right: 3vw;
-  top: 40px;
+  top: 2svh;
   display:flex;
   flex-direction:column;
-  gap:26px;
+  gap:clamp(6px,1.8svh,22px);
 }
 .desktop aside a { display:grid; justify-items:center; gap:5px; }
-.desktop aside svg { width:54px; shape-rendering:crispEdges; transition:transform .15s; }
+.desktop aside a[href="#bin"] { order:1; }
+.desktop aside svg { width:clamp(32px,5.6svh,52px); shape-rendering:crispEdges; transition:transform .15s; }
 .desktop aside a:hover svg { transform:translateY(-4px); }
 .desktop aside span, .desktop footer {
   background:var(--paper);
@@ -198,10 +199,7 @@
   .desktop nav a, #mode { padding-inline:9px; }
   .tools { gap:6px; }
   .tools span { display:none; }
-  .workspace { padding:40px 5% 90px; gap:32px; align-content:center; }
   .desktop main { max-width:600px; }
-  .desktop aside { position:relative; inset:auto; flex-direction:row; gap:8vw; }
-  .desktop aside svg { width:46px; }
   .desktop footer { left:auto; justify-self:center; bottom:10px; }
   .desktop .reset { display:none; }
   .bar { cursor:default; touch-action:auto; }
@@ -228,10 +226,7 @@
   .email { margin:auto; font-size:clamp(11px,3.2vw,14px); }
   .email a, .desktop .copy { padding:0 10px; }
   .status { font-size:11px; padding:10px; gap:4px; }
-  .desktop aside { gap:6vw; }
-  .desktop aside span { font-size:12px; }
   .links { justify-content:center; }
-  .workspace { padding: 24px 5% 96px; gap:24px; }
 }
 @media(max-width:355px){ .tools time { display:none; } }
 
@@ -315,22 +310,66 @@
 .desktop .tasks button:hover { text-decoration:underline; }
 .tasks.solo { visibility:hidden; }
 @media(min-width:801px) {
-  .workspace { padding-block: 36px 118px; }
+  .workspace { min-height:615px; padding-block: 36px 118px; }
   .workspace main { grid-template-rows:minmax(0,1fr); height:max(300px,calc(100dvh - 204px)); }
   .window { max-height:100%; }
 }
 @media(max-width:800px) {
   .window:not(.active) { display:none; }
-  .workspace:has(.tasks.solo) .window { max-height:none; }
-  .window { max-height:max(280px,calc(100dvh - 175px)); }
+  /* Reserve the same two shortcut rows and taskbar space for every window. */
+  .workspace {
+    flex:none;
+    height:max(640px, calc(100svh - 50px));
+    padding:38px 5% 154px;
+    grid-template-rows:minmax(300px,1fr) auto;
+    grid-template-columns:minmax(0,1fr);
+    gap:16px;
+  }
+  .workspace main { height:100%; grid-template-rows:minmax(0,1fr); }
+  .window { max-height:100%; }
+  .desktop aside {
+    position:relative;
+    inset:auto;
+    width:min(440px,100%);
+    flex-flow:row wrap;
+    justify-content:center;
+    gap:12px 0;
+  }
+  .desktop aside a { width:25%; }
+  .desktop aside a span { font-size:clamp(10px,2.7vw,12px); padding:1px 2px; }
+  .desktop aside svg { width:clamp(32px,4.7svh,42px); }
   .workspace .tasks { bottom:76px; }
   .desktop .tasks button { padding:5px 8px; font-size:12px; }
-  .workspace:has(.tasks:not(.solo)) { padding:16px 5% 156px; gap:14px; }
-  .workspace:has(.tasks:not(.solo)) .window { max-height:max(240px,calc(100dvh - 316px)); }
-  .workspace:has(main:not(:has(.active))) { align-content:start; }
   .folder { padding:20px 16px 28px; }
   .folder .email { margin:0; }
 }
+@media(max-width:560px) {
+  .workspace { height:max(734px, calc(100svh - 46px)); }
+  .desktop .content { padding:8px 5% 28px; }
+  .desktop .portrait { width:clamp(72px,calc(30svh - 154px),120px); }
+  .desktop .intro p:not(.role) { margin:12px auto; font-size:14px; }
+  .desktop .status { padding:7px; }
+}
 @media(max-width:360px) {
   .desktop .tasks button { font-size:11px; padding:5px; }
+}
+
+/* Empty desktop and wallpaper controls */
+.welcome { grid-area:1/1; width:min(230px,60vw); text-align:center; }
+.welcome .buddy { animation:idle 4s steps(6) infinite alternate; }
+@keyframes idle { to { translate:0 -6px; } }
+.greeting { background:var(--paper); border:2px solid; box-shadow:3px 3px #171721; padding:12px; }
+.greeting h1 { font-size:clamp(17px,4vw,23px); letter-spacing:-.03em; }
+.greeting a { display:inline-block; padding:8px 0 2px; text-decoration:underline; font:600 14px var(--mono); }
+.desktop .bin h1 { font-size:32px; }
+.links { flex-wrap:wrap; gap:12px 20px; }
+#motion { min-height:36px; width:30px; display:grid; place-items:center; }
+#motion:hover { color:var(--paper); background:var(--ink); }
+.play, .still .pause { display:none; }
+.still .play { display:block; }
+.still .workspace > svg *, .still .buddy, .still .buddy * { animation-play-state:paused !important; }
+@media(prefers-reduced-motion:reduce) { #motion { display:none; } }
+@media(max-width:435px) {
+  .tools time { display:none; }
+  .desktop nav a { padding-inline:5px; }
 }
