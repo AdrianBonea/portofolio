@@ -1,0 +1,77 @@
+<button type="button" class="buddy" aria-label="Say hello to the computer">
+  <svg viewBox="0 0 96 92" fill="#171721" shape-rendering="crispEdges" aria-hidden="true">
+    <defs>
+      <pattern id="dots" width="2" height="2" patternUnits="userSpaceOnUse">
+        <path d="M0 0h1v1H0zM1 1h1v1H1z" fill="#777689"/>
+      </pattern>
+    </defs>
+    <!-- Power cord, shadow and base -->
+    <path d="M8 77h77v2H8zM15 81h59v2H15z" fill="url(#dots)"/>
+    <path d="M71 55h11v2h3v3h2v7h-2v3h-4v2h-5v-2h4v-2h3v-2h2v-5h-2v-2h-3v-2h-9z"/>
+    <path d="M22 60h50v11H22z"/>
+    <path d="M24 64h37v5H24z" fill="#cac7bf"/>
+    <path d="M61 64h9v5h-9z" fill="#858493"/>
+    <!-- Cabinet -->
+    <path d="M18 10h52v2h4v2h3v48h-2v3H18v-2h-2V12h2z"/>
+    <path d="M19 12h46v2h2v47h-2v2H19v-2h-1V14h1z" fill="#fffdf0"/>
+    <path d="M65 14h2v47h-2v2H19v-2h44v-2h2z" fill="#c6c4be"/>
+    <path d="M69 14h4v2h2v45h-2v2h-5v-2h1z" fill="#a5a4ae"/>
+    <path d="M69 19h6v42h-6z" fill="url(#dots)"/>
+    <path d="M70 18h1v11h-1zm3 0h1v11h-1z"/>
+    <!-- CRT -->
+    <path d="M24 16h36v2h3v26h-2v2H24v-2h-2V18h2z" fill="#aaa8a6"/>
+    <path d="M26 18h33v2h2v23h-2v1H26v-1h-2V20h2z"/>
+    <path d="M28 20h29v1h2v20h-2v1H28v-1h-2V22h2z" fill="#b0d7ff"/>
+    <path d="M28 20h29v2H29v2h-1v16h-2V22h2z" fill="#6283c6"/>
+    <path d="M31 23h6v1h-6zm-1 1h2v2h-2z" fill="white"/>
+    <g class="face">
+      <path class="eyes" d="M35 27h3v6h-3zm12 0h3v6h-3z"/>
+      <path d="M38 35h2v2h5v-2h2v2h-2v2h-5v-2h-2z"/>
+      <path fill="#f58983" d="M31 33h5v2h-5zm18 0h5v2h-5z"/>
+    </g>
+    <path d="M45 51h16v2H45zm14 4h2v1h-2zM23 51h6v6h-6z"/>
+    <path d="M24 52h4v4h-4z" fill="#9be26d"/>
+    <path d="M31 60h23v1H31z" fill="#aaa8a6"/>
+    <!-- Keyboard and mouse -->
+    <path d="M15 69h47v2h2v3h2v3h2v5H9v-5h2v-3h2v-3h2z"/>
+    <path d="M16 71h45v2h2v3h2v2H13v-2h1v-3h2z" fill="#faf7e9"/>
+    <path d="M11 79h55v1H11z" fill="#a6a4ad"/>
+    {Array.from({ length: 11 }, (_, i) => <path d={`M${18+i*4} 72h3v1h-3zm-1 2h3v1h-3z`}/>)}
+    <path d="M17 76h7v1h-7zm10 0h22v1H27zm25 0h8v1h-8zM74 69h7v2h2v3h2v6H72v-9h2z"/>
+    <path d="M75 71h5v2h1v2h2v3h-9v-5h1z" fill="#fffdf0"/>
+    <path d="M76 71h1v3h-1z"/>
+    <path class="heart" fill="#f35958" d="M74 6h5v2h2V6h5v2h2v5h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v-2h-2V8h2z"/>
+  </svg>
+</button>
+<script>
+  import confetti from 'canvas-confetti';
+  const buddy = document.querySelector<HTMLButtonElement>('.buddy')!;
+  const face = buddy.querySelector<SVGGElement>('.face')!;
+  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (pointer:fine)');
+  window.addEventListener('pointermove', e => {
+    if (!motion.matches) return;
+    const rect = buddy.getBoundingClientRect();
+    const x = e.clientX - rect.x - rect.width * .45;
+    const y = e.clientY - rect.y - rect.height * .34;
+    face.setAttribute('transform', `translate(${Math.round(3*Math.tanh(x/150))} ${Math.round(2*Math.tanh(y/150))})`);
+  });
+  let timer: number;
+  buddy.onclick = () => {
+    const rect = buddy.getBoundingClientRect();
+    buddy.classList.add('happy');
+    clearTimeout(timer);
+    timer = window.setTimeout(()=>buddy.classList.remove('happy'),1500);
+    confetti({ origin:{ x:(rect.left+rect.width/2)/innerWidth,y:(rect.top+rect.height/2)/innerHeight },
+      shapes:['square'],colors:['#ff685c','#f9d55d','#739bff','#86d75e'],particleCount:38,
+      spread:90,startVelocity:24,disableForReducedMotion:true });
+  };
+</script>
+<style>
+  .buddy { border: 0; background: none; padding: 0; width: 100%; }
+  svg { display: block; width: 100%; }
+  .eyes { transform-origin: 42px 30px; animation: blink 5s 1; }
+  .heart { opacity: 0; }
+  .happy .heart { opacity: 1; animation: float 1.5s ease-out; }
+  @keyframes blink { 0%,45%,49%,100% { transform:scaleY(1) } 47% { transform:scaleY(.12) } }
+  @keyframes float { from { transform: translateY(6px) } to { transform: translateY(-6px) } }
+</style>

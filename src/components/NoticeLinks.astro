@@ -1,0 +1,14 @@
+---
+const { ro = false } = Astro.props;
+const prefix = ro ? '/ro' : '';
+---
+<div class="notices">
+  <a href={prefix + '/privacy/'}>{ro ? 'Confidențialitate' : 'Privacy'}</a>
+  <a href={prefix + '/legal/'}>{ro ? 'Informații legale' : 'Legal'}</a>
+  <a href={prefix + '/credits/'}>{ro ? 'Credite' : 'Credits'}</a>
+</div>
+<style>
+  .notices { display:flex; flex-wrap:wrap; justify-content:center; gap:0 12px; }
+  .notices a { display:inline-flex; align-items:center; min-height:32px; text-decoration:underline; text-underline-offset:3px; }
+  .notices a:hover { text-decoration-thickness:2px; }
+</style>

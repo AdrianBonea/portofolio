@@ -67,7 +67,10 @@ const links = [
 
   copyBtn.addEventListener('click', async () => {
     const ok = await copy(copyBtn.dataset.email ?? '');
-    if (!ok) return;
+    if (!ok) {
+      status.textContent = 'Copy failed. Select the email address to copy it manually.';
+      return;
+    }
     copyBtn.classList.add('copied');
     toast.classList.add('show');
     status.textContent = 'Email copied to clipboard';
@@ -84,21 +87,20 @@ const links = [
   .contact {
     display: flex;
     flex-direction: column;
-    gap: 40px;
-    padding: 56px 0 40px;
-    border-top: 1px solid var(--line);
+    gap: 22px;
+    min-width: 0;
   }
   .contact-head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: 12px;
   }
   h2 {
     margin: 0;
     font-size: clamp(26px, 3.4vw, 36px);
-    font-weight: 400;
+    font-weight: 540;
     letter-spacing: -0.02em;
   }
   .contact-head p {
@@ -122,7 +124,7 @@ const links = [
     inset: 0;
     border-radius: inherit;
     background: var(--ok);
-    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) 2;
   }
   @keyframes ping {
     75%,
@@ -136,7 +138,7 @@ const links = [
     margin: 0;
     padding: 0;
     list-style: none;
-    font: 15px var(--mono);
+    font: 14px var(--mono);
     border-bottom: 1px solid var(--line);
   }
   .row {
@@ -173,7 +175,7 @@ const links = [
     transform: scaleX(1);
   }
   .label {
-    width: 120px;
+    width: clamp(88px,8vw,116px);
     flex-shrink: 0;
     color: var(--muted);
     transition: color 0.25s;
@@ -226,11 +228,12 @@ const links = [
     transform: none;
   }
   /* Phones: label above the value so the email never has to wrap. */
-  @media (max-width: 600px) {
+  @media (max-width: 960px) {
     .row {
       display: grid;
       grid-template-columns: 1fr auto;
-      column-gap: 16px;
+      column-gap: 6px;
+      font-size: clamp(12px,3.55vw,14px);
       row-gap: 4px;
       padding: 18px 0;
     }

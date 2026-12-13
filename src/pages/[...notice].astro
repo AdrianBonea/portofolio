@@ -1,0 +1,49 @@
+---
+import NoticeContent from '../components/NoticeContent.astro';
+import Base from '../layouts/Base.astro';
+import Landscape from '../components/Landscape.astro';
+import NoticeLinks from '../components/NoticeLinks.astro';
+import '../styles/desktop.css';
+
+export function getStaticPaths() {
+  return ['privacy', 'legal', 'credits'].flatMap(page =>
+    [false, true].map(ro => ({
+      params: { notice: (ro ? 'ro/' : '') + page },
+      props: { ro, page },
+    }))
+  );
+}
+
+const { ro, page } = Astro.props;
+const privacy = page === 'privacy';
+const legal = page === 'legal';
+const title = privacy ? (ro ? 'Confidențialitate' : 'Privacy notice')
+  : legal ? (ro ? 'Informații legale' : 'Legal notice') : (ro ? 'Credite' : 'Credits');
+const other = (ro ? '/' : '/ro/') + page + '/';
+---
+<Base title={title + ' — Adrian Bonea'} lang={ro ? 'ro' : 'en'} description={title + ' · boneaadrian.dev'}>
+  <div class="desktop reader">
+    <Landscape />
+    <main>
+      <div class="heading">
+        <a href="/" aria-label={ro ? 'Adrian Bonea — înapoi la portofoliu' : 'Adrian Bonea — back to portfolio'}>Adrian Bonea</a>
+        <span class="stripes"></span>
+        <a href={other} lang={ro ? 'en' : 'ro'} hreflang={ro ? 'en' : 'ro'}>{ro ? 'English' : 'Română'}</a>
+      </div>
+      <NoticeContent page={page} ro={ro} />
+      <div class="bottom"><NoticeLinks ro={ro} /></div>
+    </main>
+  </div>
+</Base>
+
+
+
+<style>
+  .reader { position:relative; overflow:clip; padding:clamp(14px,5vw,70px) 4%; }
+  .reader :global(svg) { position:fixed; }
+  .reader main { margin:auto; width:min(100%,760px); background:var(--paper); border:2px solid; box-shadow:5px 5px #171721; }
+  .heading { display:flex; gap:14px; align-items:center; padding:8px 16px; border-bottom:2px solid; font:600 14px var(--mono); }
+  .heading a { padding-block:6px; }
+  .heading a { text-decoration:underline; }
+  .bottom { border-top:2px solid; padding:6px; font:500 13px var(--mono); }
+</style>

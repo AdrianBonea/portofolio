@@ -1,0 +1,110 @@
+---
+const { ro, page } = Astro.props;
+const privacy = page === 'privacy';
+const legal = page === 'legal';
+const title = privacy ? (ro ? 'Confidențialitate' : 'Privacy notice')
+  : legal ? (ro ? 'Informații legale' : 'Legal notice') : (ro ? 'Credite' : 'Credits');
+const email = 'hello@boneaadrian.dev';
+---
+<article lang={ro ? "ro" : "en"}>
+  <h1>{title}</h1>
+  {privacy && <>
+    <p>{ro
+      ? 'Adrian Mirel Bonea, București, România, este operatorul datelor pentru acest portofoliu profesional. Îmi poți scrie la '
+      : 'I’m Adrian Mirel Bonea, based in Bucharest, Romania. I’m the data controller for this professional portfolio. Contact me at '}
+      <a href={'mailto:' + email}>{email}</a>.</p>
+    <h2>{ro ? 'Când vizitezi site-ul' : 'When you visit'}</h2>
+    <p>{ro
+      ? 'Cloudflare livrează și protejează site-ul. Pentru fiecare cerere poate prelucra adresa IP, ora, pagina solicitată, date despre browser și semnale de securitate. Temeiul meu este interesul legitim de a menține site-ul disponibil și de a preveni abuzurile (art. 6 alin. 1 lit. f RGPD).'
+      : 'Cloudflare delivers and protects this site. It may process your IP address, request time, requested page, browser information and security signals. My legal basis is a legitimate interest in keeping the site available and preventing abuse (GDPR Article 6(1)(f)).'}</p>
+    <p>{ro
+      ? 'Codul site-ului nu creează profiluri de vizitatori și nu include publicitate sau analiză comportamentală. Cloudflare poate folosi cookie-uri tehnice pentru verificări de securitate. Durata păstrării datelor tehnice depinde de serviciul activ și de necesitatea investigării incidentelor. Aplicația nu ține o bază de date cu vizitatori.'
+      : 'The site code does not build visitor profiles or include ads or behavioural analytics. Cloudflare may use technical cookies for security checks. Retention of technical data depends on the active service and the need to investigate incidents. The application keeps no visitor database.'}</p>
+    <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">{ro ? 'Cookie-urile Cloudflare' : 'Cloudflare cookies'}</a>
+    <h2 >{ro ? 'Preferința de afișare' : 'Theme settings'}</h2>
+    <p>{ro
+      ? 'Când schimbi tema, alegerea rămâne în sesiunea filei (sessionStorage). Opțional, o poți salva pe acest dispozitiv în localStorage pentru 30 de zile, inclusiv schimbările ulterioare. Preferința expirată este eliminată la următoarea vizită. Poți retrage acordul oricând, fără efect retroactiv. Ștergerea elimină și preferințele versiunilor vechi. Poți folosi site-ul și fără memorare.'
+      : 'When you switch themes, your choice lasts for this tab’s session (sessionStorage). If you opt in, localStorage remembers the theme and subsequent changes on this device for 30 days. The expired setting is removed on your next visit. You can withdraw consent at any time without affecting earlier use. Clearing also removes settings from older versions. Saving is optional.'}</p>
+    <div class="settings" hidden>
+      <button class="save">{ro ? 'Memorează tema 30 de zile' : 'Remember theme for 30 days'}</button>
+      <button class="clear">{ro ? 'Șterge preferințele' : 'Clear preferences'}</button>
+      <span role="status"></span>
+    </div>
+    <h2>{ro ? 'E-mail și linkuri externe' : 'Email and external links'}</h2>
+    <p>{ro
+      ? 'Dacă îmi scrii, folosesc numele, adresa, mesajul și anexele pentru a răspunde și a discuta oportunitatea de angajare. Mă bazez pe interesul legitim de a gestiona corespondența profesională. Mesajele trec prin Cloudflare Email Routing și furnizorul căsuței mele de e-mail. Păstrez conversația cât timp discuția este activă și ulterior doar dacă este necesar pentru obligații legale sau apărarea unor drepturi.'
+      : 'If you email me, I use your name, address, message and attachments to reply and discuss the job opportunity. I rely on my legitimate interest in handling professional correspondence. Cloudflare Email Routing and my mailbox provider handle messages. I retain correspondence while the discussion is active and afterwards only as needed for legal obligations or legal claims.'}</p>
+    <p>{ro
+      ? 'Contactul este opțional. Am nevoie de o adresă pentru a răspunde. Butonul de copiere scrie adresa mea în clipboard. GitHub și LinkedIn își aplică propriile politici când le accesezi.'
+      : 'Contact is optional. I need a reply address to respond. The copy button writes my address to your clipboard. GitHub and LinkedIn apply their own policies when you follow their links.'}</p>
+    <h2>{ro ? 'Transferuri internaționale' : 'International transfers'}</h2>
+    <p>{ro
+      ? 'Furnizorii pot prelucra date în afara Spațiului Economic European, inclusiv în SUA. În funcție de furnizor și destinație, garanțiile aplicabile pot include o decizie de adecvare a Comisiei Europene sau clauze contractuale standard. Îmi poți solicita detalii și o copie a garanțiilor aplicabile.'
+      : 'Providers may process data outside the European Economic Area, including in the US. Depending on the provider and destination, transfers may rely on a European Commission adequacy decision or standard contractual clauses. You can request details and a copy of applicable safeguards from me.'}</p>
+    <a href="https://www.cloudflare.com/privacypolicy/">{ro ? 'Politica Cloudflare' : 'Cloudflare privacy policy'}</a>
+    <h2>{ro ? 'Drepturile tale' : 'Your rights'}</h2>
+    <p>{ro
+      ? 'Îmi poți solicita accesul, rectificarea, ștergerea, restricționarea sau, unde se aplică, portabilitatea datelor. Te poți opune în orice moment prelucrării bazate pe interes legitim, din motive legate de situația ta. Nu iau decizii automate despre tine. Poți depune o plângere la autoritatea competentă, inclusiv la '
+      : 'You can request access, correction, erasure, restriction or, where applicable, data portability. You can object at any time to processing based on legitimate interests for reasons related to your situation. I make no automated decisions about you. You can complain to your local supervisory authority or to Romania’s '}
+      <a href="https://www.dataprotection.ro/">ANSPDCP</a>.</p>
+  </>}
+  {legal && <>
+    <p>{ro ? 'Acest portofoliu îi aparține lui Adrian Mirel Bonea, dezvoltator software din București, România. Prezint aici experiența mea profesională pentru potențiali angajatori.' : 'I’m Adrian Mirel Bonea, a software developer based in Bucharest, Romania. I run this portfolio to share my experience with potential employers.'}</p>
+    <p>{ro ? 'Pentru oportunități de angajare, întrebări sau probleme de accesibilitate, scrie-mi la ' : 'For job opportunities, questions or accessibility issues, email me at '}<a href={'mailto:' + email}>{email}</a>.</p>
+    <h2>{ro ? 'Drepturi de autor' : 'Copyright'}</h2>
+    <p>© {new Date().getFullYear()} Adrian Mirel Bonea. {ro ? 'Mărcile aparțin titularilor lor. Componentele terțe sunt distribuite conform licențelor proprii.' : 'Trademarks belong to their owners. Third-party components are distributed under their own licences.'}</p>
+  </>}
+  {!legal && !privacy && <>
+    <p>{ro ? 'Portofoliu construit cu Astro. Peisajul și calculatorul sunt desenate în SVG.' : 'Built with Astro. The landscape and desktop computer are drawn in SVG.'}</p>
+    <h2>{ro ? 'Fonturi' : 'Typefaces'}</h2>
+    <p>Inter &amp; JetBrains Mono · SIL Open Font License 1.1</p>
+    <h2>{ro ? 'Animații' : 'Animation'}</h2>
+    <p>canvas-confetti · ISC<br />typewriter-effect · MIT</p>
+    <a href="/third-party-notices.txt" lang="en">Third-party notices &amp; licences (.txt)</a>
+  </>}
+</article>
+<script>
+  import { rememberTheme, remembered } from '../lib/theme';
+  for (const box of document.querySelectorAll<HTMLElement>('.settings')) {
+    const ro = box.closest('article')!.lang === 'ro';
+    const status = box.querySelector('span')!;
+    const save = box.querySelector('button')!;
+    const clear = box.querySelectorAll('button')[1];
+    function update() {
+      const saved = remembered();
+      save.disabled = Boolean(saved);
+      status.textContent = saved
+        ? (ro ? 'Tema este salvată până la ' : 'Theme saved until ') + new Date(saved.expires).toLocaleString(ro ? 'ro-RO' : 'en-GB')
+        : (ro ? 'Memorarea pe termen lung este oprită.' : 'Long-term storage is off.');
+    }
+    function change(enabled: boolean) {
+      try {
+        rememberTheme(enabled);
+        window.dispatchEvent(new Event('preferences'));
+        if (!enabled) status.textContent = ro ? 'Preferințele au fost șterse.' : 'Preferences cleared.';
+      } catch {
+        status.textContent = ro ? 'Verifică permisiunile de stocare din browser.' : 'Check your browser’s storage permissions.';
+      }
+    }
+    save.onclick = () => change(true);
+    clear.onclick = () => change(false);
+    box.hidden = false;
+    update();
+    window.addEventListener('preferences', update);
+    window.addEventListener('pageshow', update);
+    window.addEventListener('storage', update);
+  }
+</script>
+
+<style>
+  article { padding:clamp(16px,5vw,56px); overflow-wrap:anywhere; }
+  article h1 { font-size:clamp(25px,5vw,44px); }
+  article h2 { font-size:clamp(20px,3vw,26px); margin-top:1.45em; }
+  article p { font:400 16px/1.65 var(--sans); margin:14px 0; max-width:66ch; }
+  article a { text-decoration:underline; text-underline-offset:3px; }
+  .settings:not([hidden]) { display:flex; gap:12px; flex-wrap:wrap; }
+  .settings button { border:2px solid; padding:10px; font-size:14px; }
+  .settings button:disabled { cursor:default; border-style:dotted; }
+  .settings button:enabled:hover { background:var(--ink); color:var(--paper); }
+  .settings span { width:100%; font-size:14px; }
+</style>

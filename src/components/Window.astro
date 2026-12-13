@@ -1,0 +1,25 @@
+---
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<section class:list={['window', {active: id === 'about'}]} data-window={id} role="dialog" aria-labelledby={id + '-title'} tabindex="-1" hidden={id !== 'about'}>
+  <div class="bar">
+    <button type="button" class="minimize" aria-label="Minimize window" title="Minimize"></button>
+    <span class="stripes"></span>
+    <strong id={id + "-title"}>{title}</strong>
+    <button type="button" class="move" aria-label="Move window" title="Move window" aria-expanded="false" aria-controls={id + "-directions"}>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 1v14M1 8h14M5 4l3-3 3 3M5 12l3 3 3-3M4 5L1 8l3 3m8-6 3 3-3 3"/>
+      </svg>
+    </button>
+    <span class="stripes"></span>
+    <button type="button" class="reset" aria-label="Center window" title="Center window"></button>
+    <button type="button" class="close" aria-label="Close window" title="Close">
+      <svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg>
+    </button>
+  </div>
+  <div class="directions" id={id + "-directions"} hidden>
+    {['Left','Up','Down','Right'].map(direction => <button type="button">{direction}</button>)}
+  </div>
+  <div class="pane"><slot /></div>
+</section>

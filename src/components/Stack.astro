@@ -1,0 +1,89 @@
+---
+const groups = [
+  {
+    name: 'Web',
+    rows: [
+      ['Languages', 'TypeScript, JavaScript, HTML, CSS'],
+      ['Web apps', 'React, Next.js, Astro, Vue.js'],
+      ['UI', 'Ant Design, Tailwind CSS, Sass, styled-components'],
+      ['State', 'Zustand, Redux Toolkit'],
+      ['Forms', 'React Hook Form, Zod, Yup'],
+      ['Charts', 'Recharts, Ant Design Plots, React Flow'],
+    ],
+  },
+  {
+    name: 'Mobile',
+    rows: [
+      ['Apps', 'React Native, Expo, Ionic React, Capacitor'],
+      ['Routing', 'Expo Router, React Navigation'],
+      ['UI', 'NativeWind, Reanimated, Gesture Handler'],
+      ['Storage', 'AsyncStorage, Firestore'],
+      ['Push', 'Expo Notifications, Firebase Cloud Messaging'],
+    ],
+  },
+  {
+    name: 'Backend',
+    rows: [
+      ['Server', 'Node.js, Java'],
+      ['APIs', 'NestJS, REST, tRPC, STOMP'],
+      ['Databases', 'SQL, PostgreSQL, MySQL, Redis, Cloudflare D1'],
+      ['Data', 'Prisma, Convex, Directus, Firebase'],
+      ['Auth', 'Keycloak, Keycloakify, NextAuth.js, Clerk'],
+    ],
+  },
+  {
+    name: 'Tools',
+    rows: [
+      ['Dev', 'Vite, Storybook'],
+      ['Testing', 'Vitest, Testing Library, Supertest'],
+      ['Quality', 'ESLint, Prettier'],
+      ['Delivery', 'Git, GitHub Actions, Docker, Cloudflare'],
+      ['i18n', 'i18next, next-intl'],
+    ],
+  },
+];
+---
+
+<h1>Technologies</h1>
+<fieldset>
+  <legend class="sr-only">Technology category</legend>
+  {groups.map(({name, rows}, i) => (
+    <>
+      <label>
+        <input type="radio" name="technology" value={name} checked={i === 0} aria-controls={`tech-${i}`} />
+        {name}
+      </label>
+      <dl id={`tech-${i}`} aria-label={name}>
+        {rows.map(([key, value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </>
+  ))}
+</fieldset>
+
+<style>
+  fieldset {
+    padding: 0;
+    margin: 18px 0 0;
+    border: 0;
+    display: grid;
+    min-width: 0;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  label {
+    grid-row: 1;
+    display: grid;
+    place-items: center;
+    position: relative;
+    min-height: 40px;
+    border: 2px solid var(--ink);
+    font: 600 clamp(11px, 1.3vw, 14px) var(--mono);
+    cursor: pointer;
+  }
+  label ~ label { border-left: 0; }
+  input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  label:has(:checked) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; z-index: 1; }
+  label:hover { text-decoration: underline; text-underline-offset: 3px; }
+  dl { visibility: hidden; grid-column: 1 / -1; grid-row: 2; }
+  label:has(:checked) + dl { visibility: visible; }
+</style>

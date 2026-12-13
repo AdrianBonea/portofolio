@@ -2,38 +2,38 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
-import { THEME_KEY } from '../lib/theme';
+import themeScript from '../lib/theme-init.js?url';
 
 interface Props {
   title: string;
   description: string;
+  icon?: string;
+  lang?: string;
+  defaultTheme?: 'light' | 'dark';
 }
 
-const { title, description } = Astro.props;
+const { title, description, defaultTheme = 'light' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={Astro.props.lang ?? "en"} data-theme={defaultTheme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="theme-color" content={defaultTheme === 'light' ? '#fffcf1' : '#09090c'} />
+    <meta name="color-scheme" content={defaultTheme} />
+    <!-- Synchronous by design. Set the palette before the browser paints the body. -->
+    <script is:inline src={themeScript}></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href={Astro.props.icon ?? '/favicon.svg'} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <!-- Apply the saved theme before first paint to avoid a flash. Dark is the default. See lib/theme.ts. -->
-    <script is:inline define:vars={{ THEME_KEY }}>
-      try {
-        if (localStorage.getItem(THEME_KEY) === 'light') document.documentElement.dataset.theme = 'light';
-      } catch {}
-    </script>
+
   </head>
   <body>
     <slot />

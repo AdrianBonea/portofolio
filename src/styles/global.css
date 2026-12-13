@@ -1,14 +1,13 @@
 :root {
-  --bg: #0b0b0c;
-  --panel: #111113;
-  --fg: #ececea;
-  --muted: #8e8e93;
-  --line: #232326;
-  --accent: #e8a53a;
-  --dim: #6e6e73;
+  --bg: #09090c;
+  --panel: #111115;
+  --fg: #faf6ef;
+  --muted: #b4b1b2;
+  --line: #302e31;
+  --accent: #ffbb69;
+  --dim: #ffbb69;
   --out: #c8c8c4;
   --ok: #3fb950;
-  --glow: rgba(232, 165, 58, 0.07);
 
   --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --sans: 'Inter Variable', system-ui, sans-serif;
@@ -21,10 +20,9 @@
   --muted: #66666b;
   --line: #e3e1dc;
   --accent: #a15c00;
-  --dim: #8a8a8f;
+  --dim: #91490c;
   --out: #3a3a3d;
   --ok: #1a7f37;
-  --glow: rgba(161, 92, 0, 0.07);
 }
 
 *,
@@ -34,8 +32,11 @@
 }
 
 html {
+  background: var(--bg);
   scroll-behavior: smooth;
 }
+
+::selection { background: var(--accent); color: var(--bg); }
 
 body {
   margin: 0;
@@ -93,7 +94,7 @@ a {
 
 /* Entrance on scroll; the page script adds .in when visible. */
 .scroll-in {
-  opacity: 0;
+  opacity: .85;
   transform: translateY(14px);
   transition:
     opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
@@ -110,3 +111,6 @@ a {
     transform: none;
   }
 }
+
+body.paused .orbit { animation-play-state: paused; }
+.tw-cursor { animation-iteration-count: 4 !important; }

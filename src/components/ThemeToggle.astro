@@ -3,7 +3,10 @@
 ---
 
 <button id="theme" type="button" aria-label="Toggle light or dark theme">
-  <span class="theme-label">dark</span>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+    <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    <path class="moon" d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/>
+  </svg>
 </button>
 
 <script>
@@ -11,21 +14,20 @@
   import { currentTheme, setTheme } from '../lib/theme';
 
   const btn = document.getElementById('theme') as HTMLButtonElement;
-  const label = btn.querySelector('.theme-label') as HTMLElement;
-  const sync = () => (label.textContent = currentTheme());
-  sync();
   btn.addEventListener('click', () => {
     setTheme(currentTheme() === 'light' ? 'dark' : 'light');
-    replay(label, 'flip');
-    sync();
+    replay(btn, 'flip');
   });
 </script>
 
 <style>
   #theme {
     height: 44px;
-    padding: 0 4px;
-    border: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
     background: none;
     color: var(--muted);
     font: 13px var(--mono);
@@ -34,10 +36,9 @@
   #theme:hover {
     color: var(--fg);
   }
-  .theme-label {
-    display: inline-block;
-  }
-  .theme-label.flip {
+  .moon, :global([data-theme=light]) .sun { display: none; }
+  :global([data-theme=light]) .moon { display: block; }
+  #theme.flip {
     animation: flip 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   @keyframes flip {

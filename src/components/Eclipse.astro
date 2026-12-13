@@ -1,0 +1,58 @@
+<div class="sky" aria-hidden="true">
+  <img src="/eclipse.webp" width="1600" height="1300" fetchpriority="high" alt="" />
+  <div class="orbit"><i></i></div>
+</div>
+
+<script>
+  const sky = document.querySelector<HTMLElement>('.sky')!;
+  const motion = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const pause = document.querySelector<HTMLButtonElement>('#pause')!;
+  pause.onclick = () => {
+    const paused = document.body.classList.toggle('paused');
+    pause.textContent = paused ? 'Play orbit' : 'Pause orbit';
+  };
+  addEventListener('pointermove', (event) => {
+    if (!motion.matches || document.body.classList.contains('paused')) return;
+    sky.style.setProperty('--dx', (event.clientX / innerWidth - .5)*32+'px');
+    sky.style.setProperty('--dy', (event.clientY / innerHeight - .5)*24+'px');
+  });
+</script>
+
+<style>
+  .sky {
+    width: 100%;
+    aspect-ratio: 16/13;
+    position: relative;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    transition: transform 1s ease-out;
+    transform: translate(var(--dx,0), var(--dy,0));
+  }
+  img {
+    height: auto;
+    width: 100%;
+    display: block;
+    mask-image: radial-gradient(ellipse, black 54%, transparent 72%);
+  }
+  :global([data-theme=light]) .sky { mix-blend-mode: multiply; }
+  :global([data-theme=light]) img {
+    filter: invert(1) hue-rotate(180deg) saturate(1.6);
+  }
+  .orbit {
+    position: absolute;
+    inset: 19.25% 25%;
+    animation: revolve 42s linear infinite;
+  }
+  i {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 2.4%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    transform: translate(-50%,-50%);
+  }
+  @keyframes revolve { to { transform: rotate(360deg); } }
+</style>

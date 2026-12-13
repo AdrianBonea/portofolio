@@ -66,14 +66,14 @@ const aria = `Terminal: ${stack.flat().join(', ')} — {label} of experience`;
     const esc = (s: string) =>
       s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
     const tw = new Typewriter(typer, {
-      delay: { min: 40, max: 110 },
+      delay: { min: 35, max: 68 },
       cursor: '▋',
       cursorClassName: 'tw-cursor',
     });
-    tw.pauseFor(900);
+    tw.pauseFor(400);
     for (const l of lines) {
       const html = `<div class="line ${esc(l.tone)}">${esc(l.text)}</div>`;
-      if (l.tone === 'cmd') tw.typeString(html).pauseFor(450);
+      if (l.tone === 'cmd') tw.typeString(html).pauseFor(280);
       else tw.pasteString(html, null).pauseFor(160);
     }
     tw.start();
@@ -84,11 +84,11 @@ const aria = `Terminal: ${stack.flat().join(', ')} — {label} of experience`;
   .term {
     flex: 1 1 340px;
     min-width: 0;
-    max-width: 560px;
+    width: 100%;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 16px;
     background: var(--panel);
-    font: 13px/2 var(--mono);
+    font: clamp(12px,1.1vw,14px)/26px var(--mono);
   }
   .term-bar {
     display: flex;
@@ -108,8 +108,10 @@ const aria = `Terminal: ${stack.flat().join(', ')} — {label} of experience`;
     width: 8px;
     height: 8px;
     border-radius: 999px;
-    border: 1px solid var(--line);
+    background: var(--muted);
+    opacity: .45;
   }
+  .dots i:first-child { background: var(--accent); opacity: 1; }
   .term-body {
     padding: 18px 20px 20px;
     /* Fixed to 7 rows (6 lines + the cursor's row) so typing never resizes the hero. */
