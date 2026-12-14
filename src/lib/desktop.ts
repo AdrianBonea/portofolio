@@ -120,8 +120,6 @@ function syncWindows() {
   for (const panel of windows) {
     const active = panel === front;
     panel.classList.toggle('active', active);
-    // A click raises a background window without activating a covered control.
-    for (const child of panel.children) (child as HTMLElement).inert = !active;
     const task = tasks.querySelector<HTMLButtonElement>('[data-task="' + panel.dataset.window + '"]')!;
     task.hidden = panel.hidden && !panel.classList.contains('minimized');
     task.setAttribute('aria-pressed', String(active));
@@ -229,6 +227,7 @@ for (const panel of windows) {
       history.replaceState(null, '', '#' + panel.dataset.window);
     }
   }
+  // Raise before the control handles the press, keeping the original click target.
   panel.addEventListener('pointerdown', raise, true);
   panel.addEventListener('focusin', raise);
   panel.onkeydown = event => {
