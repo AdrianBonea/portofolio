@@ -21,7 +21,11 @@ const email = 'hello@boneaadrian.dev';
       ? 'Codul site-ului nu creează profiluri de vizitatori și nu include publicitate sau analiză comportamentală. Cloudflare poate folosi cookie-uri tehnice pentru verificări de securitate. Durata păstrării datelor tehnice depinde de serviciul activ și de necesitatea investigării incidentelor. Aplicația nu ține o bază de date cu vizitatori.'
       : 'The site code does not build visitor profiles or include ads or behavioural analytics. Cloudflare may use technical cookies for security checks. Retention of technical data depends on the active service and the need to investigate incidents. The application keeps no visitor database.'}</p>
     <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">{ro ? 'Cookie-urile Cloudflare' : 'Cloudflare cookies'}</a>
-    <h2 >{ro ? 'Preferința de afișare' : 'Theme settings'}</h2>
+    <h2>{ro ? 'Ferestrele desktopului' : 'Desktop windows'}</h2>
+    <p>{ro
+      ? 'La reîncărcare, site-ul folosește sessionStorage în această filă pentru a restaura ferestrele deschise și minimizate, ordinea și pozițiile lor, limba documentelor, poziția de citire și categoria de tehnologii selectată. Aceste informații rămân în browser.'
+      : 'On refresh, this tab uses sessionStorage to restore open and minimized windows, their order and positions, document language, reading position and selected technology category. These details stay in your browser.'}</p>
+    <h2>{ro ? 'Preferința de afișare' : 'Theme settings'}</h2>
     <p>{ro
       ? 'Când schimbi tema, alegerea rămâne în sesiunea filei (sessionStorage). Opțional, o poți salva pe acest dispozitiv în localStorage pentru 30 de zile, inclusiv schimbările ulterioare. Preferința expirată este eliminată la următoarea vizită. Poți retrage acordul oricând, fără efect retroactiv. Ștergerea elimină și preferințele versiunilor vechi. Poți folosi site-ul și fără memorare.'
       : 'When you switch themes, your choice lasts for this tab’s session (sessionStorage). If you opt in, localStorage remembers the theme and subsequent changes on this device for 30 days. The expired setting is removed on your next visit. You can withdraw consent at any time without affecting earlier use. Clearing also removes settings from older versions. Saving is optional.'}</p>

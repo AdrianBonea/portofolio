@@ -42,22 +42,106 @@ const small = matchMedia('(max-width: 800px)');
 let front: HTMLElement | undefined;
 let layer = 0;
 
+// Restore only on reload. A fresh visit (even in a duplicated tab) uses the URL.
+const sessionKey = 'portfolio-windows-v1';
+type SavedPanel = {
+  id: string;
+  minimized: boolean;
+  x: number;
+  y: number;
+  scroll: number;
+  language?: string;
+  category?: string;
+};
+const scrollPositions = new Map<HTMLElement, number>();
+
+function rememberScroll(panel: HTMLElement) {
+  const pane = panel.querySelector<HTMLElement>('.pane')!;
+  if (pane.clientHeight) scrollPositions.set(panel, pane.scrollTop);
+}
+
+function saveDesktop() {
+  const panels = windows
+    .filter(panel => !panel.hidden || panel.classList.contains('minimized'))
+    .sort((a, b) => Number(a.style.zIndex) - Number(b.style.zIndex))
+    .map((panel): SavedPanel => {
+      rememberScroll(panel);
+      return {
+        id: panel.dataset.window!,
+        minimized: panel.hidden,
+        x: parseFloat(panel.style.getPropertyValue('--x')) || 0,
+        y: parseFloat(panel.style.getPropertyValue('--y')) || 0,
+        scroll: scrollPositions.get(panel) ?? 0,
+        language: panel.querySelector<HTMLElement>('.document:not([hidden]) article')?.lang,
+        category: panel.querySelector<HTMLInputElement>('input:checked')?.value,
+      };
+    });
+  try {
+    sessionStorage.setItem(sessionKey, JSON.stringify({ hash: location.hash, panels }));
+  } catch { /* The URL still works when browser storage is disabled. */ }
+}
+
+function restoreDesktop(): boolean {
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+  if (navigation?.type !== 'reload') return false;
+  let panels: SavedPanel[];
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(sessionKey) ?? 'null');
+    if (saved?.hash !== location.hash || !Array.isArray(saved.panels)) return false;
+    panels = saved.panels;
+    if (panels.length > windows.length || new Set(panels.map(p => p.id)).size !== panels.length ||
+        panels.some(p => !windows.some(w => w.dataset.window === p.id) ||
+          typeof p.minimized !== 'boolean' || ![p.x, p.y, p.scroll].every(Number.isFinite))) return false;
+  } catch { return false; }
+
+  for (const panel of windows) panel.hidden = true;
+  for (const saved of panels) {
+    const panel = windows.find(w => w.dataset.window === saved.id)!;
+    panel.hidden = saved.minimized;
+    panel.classList.toggle('minimized', saved.minimized);
+    panel.style.zIndex = String(++layer);
+    if (!saved.minimized) front = panel;
+    if (!small.matches && (saved.x || saved.y)) {
+      panel.style.setProperty('--x', saved.x + 'px');
+      panel.style.setProperty('--y', saved.y + 'px');
+    }
+    const category = [...panel.querySelectorAll('input')].find(input => input.value === saved.category);
+    if (category) category.checked = true;
+    const docs = panel.querySelectorAll<HTMLElement>('.document');
+    if (saved.language === 'ro') docs.forEach(doc => doc.hidden = doc.querySelector('article')?.lang !== 'ro');
+    scrollPositions.set(panel, saved.scroll);
+  }
+  syncWindows();
+  return true;
+}
+
+function syncWindows() {
+  welcome.hidden = Boolean(front);
+  for (const panel of windows) {
+    const active = panel === front;
+    panel.classList.toggle('active', active);
+    // A click raises a background window without activating a covered control.
+    for (const child of panel.children) (child as HTMLElement).inert = !active;
+    const task = tasks.querySelector<HTMLButtonElement>('[data-task="' + panel.dataset.window + '"]')!;
+    task.hidden = panel.hidden && !panel.classList.contains('minimized');
+    task.setAttribute('aria-pressed', String(active));
+    const offset = scrollPositions.get(panel);
+    if (offset !== undefined && !panel.hidden && (active || !small.matches)) {
+      panel.querySelector('.pane')!.scrollTop = offset;
+      scrollPositions.delete(panel);
+    }
+  }
+  tasks.classList.toggle('solo', front === windows[0] && tasks.querySelectorAll('button:not([hidden])').length === 1);
+}
+
 function openPanel(panel: HTMLElement, focus = true) {
   const fresh = panel.hidden && panel !== windows[0] && !panel.classList.contains('minimized');
-  welcome.hidden = true;
+  if (front && small.matches) rememberScroll(front);
   panel.hidden = false;
   panel.classList.remove('minimized');
   front = panel;
   panel.style.zIndex = String(++layer);
-  for (const other of windows) {
-    other.classList.toggle('active', other === panel);
-    // A click raises a background window without activating a covered control.
-    for (const child of other.children) (child as HTMLElement).inert = other !== panel;
-    const task = tasks.querySelector<HTMLButtonElement>('[data-task="' + other.dataset.window + '"]')!;
-    task.hidden = other.hidden && !other.classList.contains('minimized');
-    task.setAttribute('aria-pressed', String(other === panel));
-  }
-  tasks.classList.toggle('solo', panel === windows[0] && tasks.querySelectorAll('button:not([hidden])').length === 1);
+  syncWindows();
   if (fresh && !small.matches) {
     const rect = panel.getBoundingClientRect();
     const offset = Math.max(0, windows.filter(w => !w.hidden).length - 2) % 4;
@@ -70,22 +154,20 @@ function openPanel(panel: HTMLElement, focus = true) {
 }
 
 function dismiss(panel: HTMLElement, minimize: boolean) {
-  if (!minimize) {
+  if (minimize) rememberScroll(panel);
+  else {
+    scrollPositions.delete(panel);
     center(panel);
     panel.querySelector('.pane')!.scrollTop = 0;
   }
   panel.classList.toggle('minimized', minimize);
   panel.hidden = true;
-  panel.classList.remove('active');
-  tasks.classList.remove('solo');
   const task = tasks.querySelector<HTMLButtonElement>('[data-task="' + panel.dataset.window + '"]')!;
-  task.hidden = !minimize;
-  task.setAttribute('aria-pressed', 'false');
   const next = windows.filter(w => !w.hidden).sort((a,b) => Number(b.style.zIndex)-Number(a.style.zIndex))[0];
   front = next;
   if (next) openPanel(next);
   else {
-    welcome.hidden = false;
+    syncWindows();
     (minimize ? task : welcome.querySelector<HTMLButtonElement>('.buddy')!).focus({preventScroll:true});
   }
   history.replaceState(null, '', next ? '#' + next.dataset.window : location.pathname);
@@ -178,7 +260,10 @@ for (const panel of windows) {
     };
   });
 }
-window.addEventListener('resize', () => windows.forEach(center));
+window.addEventListener('resize', () => {
+  windows.forEach(center);
+  syncWindows();
+});
 
 function navigate() {
   const panel = windows.find(w => w.dataset.window === location.hash.slice(1));
@@ -194,7 +279,8 @@ desktop.querySelectorAll<HTMLAnchorElement>('a[href^="#"], footer .notices a').f
   };
 });
 window.addEventListener('hashchange', navigate);
-navigate();
+window.addEventListener('pagehide', saveDesktop);
+if (!restoreDesktop()) navigate();
 
 for (const copy of desktop.querySelectorAll<HTMLButtonElement>('.copy')) {
   const feedback = copy.parentElement!.querySelector<HTMLElement>('[role=status]')!;
