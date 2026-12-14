@@ -1,0 +1,70 @@
+---
+import Window from './Window.astro';
+
+const roles = [
+  ['Aqviser Digital', 'Software Developer', 'Oct 2024', 'Present',
+    'I build web applications, from the interfaces people use to the APIs and databases behind them.'],
+  ['Set Mobile', 'Frontend Developer', 'Jan 2023', 'Present',
+    'I build web and mobile interfaces, with a focus on reusable components and a consistent experience across devices.'],
+  ['Capgemini Engineering', 'Junior Front End Developer', 'May 2022', 'Jan 2023',
+    'I worked on the frontend of web applications, using Lerna for package management and Git for version control.'],
+];
+---
+<Window id="experience" title="Experience">
+  <div class="folder work">
+    <h1>Experience</h1>
+    <ol>
+      {roles.map(([company, title, start, end, description]) => (
+        <li class:list={{ current: end === 'Present' }}>
+          <small>{start} – {end}</small>
+          <h2>{company}</h2>
+          <strong>{title}</strong>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ol>
+    <a class="action" href="/Resume.pdf" download="Adrian_Bonea_Resume.pdf">Download CV ↓</a>
+    <a class="related" href="#projects">View projects</a>
+  </div>
+</Window>
+<Window id="projects" title="Projects">
+  <div class="folder work">
+    <div class="project">
+      <svg viewBox="0 0 32 32" width="64" fill="#171721" aria-hidden="true">
+        <path d="M2 5h5V2h4v3h10V2h4v3h5v25H2z"/>
+        <path fill="#fffbed" d="M4 13h24v15H4z"/>
+        <path fill="#86d8be" d="M4 7h3v2h4V7h10v2h4V7h3v4H4z"/>
+        <path fill="#246959" d="M14 15h4v3h3v4h-3v3h-4v-3h-3v-4h3z"/>
+      </svg>
+      <div><small>Healthcare · Web &amp; mobile</small><h1>DoctorApp</h1></div>
+    </div>
+    <p>DoctorApp connects patients in Romania with doctors for online consultations. Patients can book a visit and talk to a doctor, while doctors manage their availability and consultations.</p>
+    <h2>My role</h2>
+    <p>I worked on both sides of the platform, building web and mobile interfaces for patients and doctors. My focus was keeping the booking experience consistent across devices.</p>
+    <a class="action" href="https://doctorapp.ro/" target="_blank" rel="noopener noreferrer">Visit DoctorApp ↗</a>
+    <a class="related" href="#stack">My stack</a>
+  </div>
+</Window>
+<style>
+  .work ol { margin:24px 0; padding:0 0 0 6px; list-style:none; }
+  .work li { position:relative; padding:0 0 20px 20px; border-left:2px solid; }
+  .work li:last-child { padding-bottom:0; border-color:transparent; }
+  .work li::before { content:''; position:absolute; top:4px; left:-7px; width:12px; height:12px; border:2px solid var(--ink); background:var(--paper); }
+  .work .current::before { background:#90cf6a; }
+  .work small { display:block; font:550 13px/1.5 var(--mono); color:var(--accent); }
+  .work h2 { font:730 20px/1.35 var(--sans); letter-spacing:-.03em; margin:4px 0; }
+  .work strong { font:580 14px/1.5 var(--mono); }
+  .work p { max-width:none; margin:10px 0 22px; }
+  .work li p { margin:6px 0 0; font-size:15px; }
+  .work a { display:inline-block; font:650 14px/1.5 var(--mono); padding:10px 12px; }
+  .action { background:var(--ink); color:var(--paper); box-shadow:3px 3px var(--gold); }
+  .related, .action:hover { text-decoration:underline; text-underline-offset:3px; }
+  .project { display:flex; align-items:center; gap:16px; margin-bottom:18px; }
+  .project svg { flex:none; shape-rendering:crispEdges; }
+  @media(max-width:440px) {
+    .project { gap:8px; }
+    .project svg { width:42px; }
+    .work small { font-size:11px; }
+    .work a { padding-inline:8px; font-size:12px; }
+  }
+</style>

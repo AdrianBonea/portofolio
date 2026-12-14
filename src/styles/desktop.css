@@ -153,6 +153,7 @@
   gap: 18px;
 }
 .status > span:first-child { margin-right:auto; gap:9px; }
+.status .place:hover { text-decoration:underline; }
 .status > span:first-child::before {
   content:'';
   width:9px;
@@ -172,11 +173,11 @@
   top: 2svh;
   display:flex;
   flex-direction:column;
-  gap:clamp(6px,1.8svh,22px);
+  gap:clamp(5px,1.1svh,18px);
 }
 .desktop aside a { display:grid; justify-items:center; gap:5px; }
 .desktop aside a[href="#bin"] { order:1; }
-.desktop aside svg { width:clamp(32px,5.6svh,52px); shape-rendering:crispEdges; transition:transform .15s; }
+.desktop aside svg { width:clamp(28px,calc(9svh - 32px),52px); shape-rendering:crispEdges; transition:transform .15s; }
 .desktop aside a:hover svg { transform:translateY(-4px); }
 .desktop aside span, .desktop footer {
   background:var(--paper);
@@ -230,7 +231,8 @@
   .status { font-size:11px; padding:10px; gap:4px; }
   .links { justify-content:center; }
 }
-@media(max-width:355px){ .tools time { display:none; } }
+@media(max-width:360px){ .tools time { display:none; } }
+@media(max-width:360px){ .desktop nav a, #mode { padding-inline:4px; } }
 
 
 .desktop .bar .move { display:grid; place-items:center; border:0; }
@@ -289,7 +291,10 @@
 .tasks {
   position:absolute;
   bottom:62px;
-  max-width:94%;
+  max-width:calc(100% - 264px);
+  max-height:84px;
+  overflow:auto;
+  padding:4px;
   display:flex;
   flex-wrap:wrap;
   justify-content:center;
@@ -336,10 +341,10 @@
     justify-content:center;
     gap:12px 0;
   }
-  .desktop aside a { width:25%; }
+  .desktop aside a { width:20%; }
   .desktop aside a span { font-size:clamp(10px,2.7vw,12px); padding:1px 2px; }
   .desktop aside svg { width:clamp(32px,4.7svh,42px); }
-  .workspace .tasks { bottom:76px; }
+  .workspace .tasks { bottom:76px; max-width:96%; max-height:72px; }
   .desktop .tasks button { padding:5px 8px; font-size:12px; }
   .folder { padding:20px 16px 28px; }
   .folder .email { margin:0; }
@@ -350,6 +355,12 @@
   .desktop .portrait { width:clamp(72px,calc(30svh - 154px),120px); }
   .desktop .intro p:not(.role) { margin:12px auto; font-size:14px; }
   .desktop .status { padding:7px; }
+}
+@media(max-width:480px) {
+  .desktop aside a { width:33.333%; }
+  .desktop aside svg { width:32px; }
+  .desktop aside { gap:8px 0; }
+  .workspace { padding-top:16px; }
 }
 @media(max-width:360px) {
   .desktop .tasks button { font-size:11px; padding:5px; }

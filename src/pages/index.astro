@@ -10,6 +10,8 @@ import Landscape from '../components/Landscape.astro';
 import Birds from '../components/Birds.astro';
 import Buddy from '../components/Buddy.astro';
 import Stack from '../components/Stack.astro';
+import Commands from '../components/Commands.astro';
+import Work from '../components/Work.astro';
 import { experience } from '../lib/experience';
 const { words, label } = experience();
 const documents = ['privacy', 'legal', 'credits'];
@@ -32,6 +34,7 @@ const linkedin = 'https://www.linkedin.com/in/adrian-mirel-bonea/';
         <a href="#contact">Contact</a>
       </nav>
       <div class="tools">
+        <Commands />
         <button id="motion" aria-label="Pause animation" title="Pause animation">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
             <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
@@ -73,10 +76,11 @@ const linkedin = 'https://www.linkedin.com/in/adrian-mirel-bonea/';
           </div>
           <div class="status">
             <span>Open to new opportunities</span>
-            <div class="place"><span data-years="label">{label}</span> of experience</div>
+            <a class="place" href="#experience"><span data-years="label">{label}</span> of experience</a>
             <b aria-hidden="true"></b>
           </div>
         </Window>
+        <Work />
         <Window id="stack" title="My stack">
           <div class="folder"><Stack /></div>
         </Window>
