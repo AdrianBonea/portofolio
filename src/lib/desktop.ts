@@ -129,7 +129,6 @@ function syncWindows() {
       scrollPositions.delete(panel);
     }
   }
-  tasks.classList.toggle('solo', front === windows[0] && tasks.querySelectorAll('button:not([hidden])').length === 1);
 }
 
 function openPanel(panel: HTMLElement, focus = true) {
@@ -200,6 +199,7 @@ for (const panel of windows) {
   task.dataset.task = panel.dataset.window;
   task.textContent = panel.querySelector('strong')!.textContent;
   task.onclick = () => {
+    if (front === panel) return dismiss(panel, true);
     openPanel(panel);
     history.replaceState(null, '', '#' + panel.dataset.window);
   };

@@ -310,7 +310,6 @@
   box-shadow:none;
 }
 .desktop .tasks button:hover { text-decoration:underline; }
-.tasks.solo { visibility:hidden; }
 @media(min-width:801px) {
   .workspace { min-height:615px; padding-block: 36px 118px; }
   .workspace main { grid-template-rows:minmax(0,1fr); height:max(300px,calc(100dvh - 204px)); }
