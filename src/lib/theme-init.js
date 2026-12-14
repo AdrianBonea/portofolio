@@ -2,6 +2,14 @@
 (() => {
   const key = 'portfolio-theme';
   const root = document.documentElement;
+  // The desktop module restores window positions before DOMContentLoaded.
+  // Reveal the static fallback then too if the module failed to load.
+  if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    root.classList.add('restoring-desktop');
+    document.addEventListener('DOMContentLoaded', () => {
+      root.classList.remove('restoring-desktop');
+    }, { once: true });
+  }
   let theme;
   try {
     const saved = JSON.parse(localStorage.getItem(key) || 'null');
