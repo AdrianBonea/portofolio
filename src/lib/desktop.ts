@@ -39,48 +39,6 @@ motion.onclick = () => {
 const tasks = desktop.querySelector<HTMLElement>('.tasks')!;
 const windows = [...main.querySelectorAll<HTMLElement>('[data-window]')];
 const small = matchMedia('(max-width: 800px)');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const flights = new Map<HTMLElement, Animation>();
-function stopFlight(panel: HTMLElement) {
-  flights.get(panel)?.cancel();
-  flights.delete(panel);
-  panel.inert = false;
-}
-
-function animateTask(panel: HTMLElement, minimizing: boolean) {
-  if (reducedMotion.matches || document.documentElement.classList.contains('still')) {
-    stopFlight(panel);
-    return;
-  }
-  panel.inert = minimizing;
-  const running = flights.get(panel);
-  if (running && running.playState !== 'finished' && running.playState !== 'idle') {
-    running.reverse();
-    return;
-  }
-
-  const task = tasks.querySelector<HTMLElement>('[data-task="' + panel.dataset.window + '"]')!;
-  const target = task.getBoundingClientRect();
-  const rect = panel.getBoundingClientRect();
-  const dx = target.left + target.width / 2 - rect.left - rect.width / 2;
-  const dy = target.top + target.height / 2 - rect.top - rect.height / 2;
-  const folded = `translate(${dx}px, ${dy}px) scale(${target.width / rect.width}, ${target.height / rect.height})`;
-  // Keep the panel painted above its successor while its logical state changes immediately.
-  const paint = { display: 'flex', zIndex: String(layer + 2) };
-  const flight = panel.animate([
-    { ...paint, transform: 'none', opacity: 1 },
-    { ...paint, opacity: 0.94, offset: 0.65 },
-    { ...paint, transform: folded, opacity: 0 },
-  ], {
-    duration: 230,
-    direction: minimizing ? 'normal' : 'reverse',
-    easing: 'cubic-bezier(.45,0,.8,.45)',
-  });
-  flights.set(panel, flight);
-  flight.onfinish = flight.oncancel = () => {
-    if (flights.get(panel) === flight) stopFlight(panel);
-  };
-}
 let front: HTMLElement | undefined;
 let layer = 0;
 
@@ -174,12 +132,8 @@ function syncWindows() {
 }
 
 function openPanel(panel: HTMLElement, focus = true) {
-  const restoring = panel.classList.contains('minimized');
-  const fresh = panel.hidden && panel !== windows[0] && !restoring;
-  if (front && small.matches) {
-    rememberScroll(front);
-    if (front !== panel) stopFlight(front);
-  }
+  const fresh = panel.hidden && panel !== windows[0] && !panel.classList.contains('minimized');
+  if (front && small.matches) rememberScroll(front);
   panel.hidden = false;
   panel.classList.remove('minimized');
   front = panel;
@@ -190,7 +144,6 @@ function openPanel(panel: HTMLElement, focus = true) {
     const offset = Math.max(0, windows.filter(w => !w.hidden).length - 2) % 4;
     moveTo(panel, rect.left + 100 - offset * 54, rect.top - 48 + offset * 36);
   }
-  if (restoring) animateTask(panel, false);
   if (focus) {
     panel.focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'instant'});
@@ -198,11 +151,8 @@ function openPanel(panel: HTMLElement, focus = true) {
 }
 
 function dismiss(panel: HTMLElement, minimize: boolean) {
-  if (minimize) {
-    rememberScroll(panel);
-    animateTask(panel, true);
-  } else {
-    stopFlight(panel);
+  if (minimize) rememberScroll(panel);
+  else {
     scrollPositions.delete(panel);
     center(panel);
     panel.querySelector('.pane')!.scrollTop = 0;
@@ -278,10 +228,7 @@ for (const panel of windows) {
     }
   }
   // Raise before the control handles the press, keeping the original click target.
-  panel.addEventListener('pointerdown', () => {
-    stopFlight(panel);
-    raise();
-  }, true);
+  panel.addEventListener('pointerdown', raise, true);
   panel.addEventListener('focusin', raise);
   panel.onkeydown = event => {
     if (event.key !== 'Escape') return;
@@ -313,7 +260,6 @@ for (const panel of windows) {
   });
 }
 window.addEventListener('resize', () => {
-  flights.forEach((_, panel) => stopFlight(panel));
   windows.forEach(center);
   syncWindows();
 });
